@@ -4,84 +4,170 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="This website is develop for identify the safety of url.">
-    <meta name="keywords" content="phishing url,phishing,cyber security,machine learning,classifier,python">
-    <meta name="author" content="VAIBHAV BICHAVE">
+    <meta name="description" content="Phishing URL detection using machine learning.">
+    <meta name="keywords" content="phishing, url detection, cyber security, ML">
+    <meta name="author" content="Ayushi Dwivedi">
 
-    <!-- BootStrap -->
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css"
-        integrity="sha384-9aIt2nRpC12Uk9gS9baDl411NQApFmC26EwAOH8WgZl5MYYxFfc+NcPb1dKGj7Sk" crossorigin="anonymous">
-        
-    <link href="static/styles.css" rel="stylesheet">
-    <title>URL detection</title>
-    
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css">
+
+    <title>Phishing URL Detector</title>
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            color: #fff;
+            min-height: 100vh;
+            padding-top: 60px;
+        }
+
+        .card-box {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            transition: 0.3s ease;
+        }
+
+        .card-box:hover {
+            transform: translateY(-4px);
+        }
+
+        h2 {
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .form__input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: none;
+            margin-bottom: 20px;
+            outline: none;
+            font-size: 16px;
+        }
+
+        .button, .button1, .button2 {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 10px;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .button {
+            background: #00d4ff;
+            color: #000;
+            font-weight: 600;
+        }
+
+        .button:hover {
+            background: #00a6cc;
+        }
+
+        .button1 {
+            background: #4caf50;
+            color: white;
+        }
+
+        .button1:hover {
+            background: #3c8c40;
+        }
+
+        .button2 {
+            background: #e53935;
+            color: white;
+        }
+
+        .button2:hover {
+            background: #c62828;
+        }
+
+        #prediction {
+            font-weight: 600;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 20px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            opacity: 0.7;
+            font-size: 14px;
+        }
+    </style>
 </head>
 
 <body>
-    
-<div class=" container">
-    <div class="row">
-        <div class="form col-md" id="form1">
-            <h2>PHISHING URL DETECTION</h2>
-    
+
+<div class="container">
+    <div class="row justify-content-center">
+
+        <div class="col-md-6 card-box">
+            <h2>🔍 Phishing URL Detection</h2>
             <br>
-            <form action="/" method ="post">
-                <input type="text" class="form__input" name ='url' id="url" placeholder="Enter URL" required="" />
-                <label for="url" class="form__label">URL</label>
-                <button class="button" role="button" >Check here</button>
+
+            <!-- FORM -->
+            <form action="/" method="post">
+                <input type="text" class="form__input" name="url" id="url" placeholder="Enter a URL to check..." required />
+                <button class="button" role="button">Check URL</button>
             </form>
-           
+
+            <br>
+
+            <!-- RESULT SECTION -->
+            {% if url %}
+                <h6 class="text-center">
+                    <a href="{{ url }}" style="color:#9bd5ff;" target="_blank">{{ url }}</a>
+                </h6>
+            {% endif %}
+
+            <h3 id="prediction"></h3>
+
+            <button class="button1" id="button1" onclick="window.open('{{ url }}')" style="display:none;">Continue</button>
+            <button class="button2" id="button2" onclick="window.open('{{ url }}')" style="display:none;">Still want to continue?</button>
+
+        </div>
+
     </div>
-    
-    <div class="col-md" id="form2">
-        
-        <br>
-        <h6 class = "right "><a href= {{ url }} target="_blank">{{ url }}</a></h6>
-           
-        <br>
-        <h3 id="prediction"></h3>
-        <button class="button2" id="button2" role="button" onclick="window.open('{{url}}')" target="_blank" >Still want to Continue</button>
-        <button class="button1" id="button1" role="button"  onclick="window.open('{{url}}')" target="_blank">Continue</button>
-    </div> 
-</div>
-<br>
-<p>©2021 VAIBHAV BICHAVE</p>
 </div>
 
-    <!-- JavaScript -->
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"
-        integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
-        crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"
-        integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo"
-        crossorigin="anonymous"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js"
-        integrity="sha384-OgVRvuATP1z7JjHLkuOU7Xw704+h835Lr+6QL9UvYjZE3Ipu6Tp75j7Bh/kR0JKI"
-        crossorigin="anonymous"></script>
+<footer>
+    ©2025 Ayushi Dwivedi — ML-based Security Project
+</footer>
 
-    
-    <script>
-        
-            let x = '{{xx}}';
-            let num = x*100;
-            if (0<=x && x<0.50){
-                num = 100-num;
-            }
-            let txtx = num.toString();
-            if(x<=1 && x>=0.50){
-                var label = "Website is "+txtx +"% safe to use...";
-                document.getElementById("prediction").innerHTML = label;
-                document.getElementById("button1").style.display="block";
-            }
-            else if (0<=x && x<0.50){
-                var label = "Website is "+txtx +"% unsafe to use..."
-                document.getElementById("prediction").innerHTML = label ;
-                document.getElementById("button2").style.display="block";
-            }
-        
-    </script>
-    
+
+<!-- JS LOGIC -->
+<script>
+    let x = '{{ xx }}';
+    x = parseFloat(x);
+
+    if (!isNaN(x) && x >= 0 && x <= 1) {
+        let safePercent = (x * 100).toFixed(2);
+        let unsafePercent = (100 - safePercent).toFixed(2);
+
+        if (x >= 0.50) {
+            document.getElementById("prediction").innerHTML =
+                "🟢 This website is " + safePercent + "% SAFE.";
+            document.getElementById("button1").style.display = "block";
+        } else {
+            document.getElementById("prediction").innerHTML =
+                "🔴 WARNING: This website is " + unsafePercent + "% UNSAFE.";
+            document.getElementById("button2").style.display = "block";
+        }
+    }
+</script>
+
 </body>
-
 </html>
-
